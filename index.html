@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#101622">
+  <title>Ashen Oath — A Pixel RPG</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Press+Start+2P&display=swap');
+    :root { color-scheme: dark; --ink:#f3ead4; --muted:#a9aa9f; --gold:#f3c878; --line:rgba(255,239,202,.2); }
+    * { box-sizing:border-box; }
+    html,body { margin:0; width:100%; height:100%; overflow:hidden; background:#101622; color:var(--ink); font-family:'DM Mono',monospace; }
+    body { display:grid; place-items:center; background:radial-gradient(ellipse at 50% 30%, #263442 0%, #111823 67%, #0b1018 100%); }
+    .shell { width:min(100vw, calc(100vh * 1.72)); display:flex; flex-direction:column; gap:12px; padding:16px; }
+    .topline { display:flex; justify-content:space-between; align-items:center; padding:0 3px; color:#c0c0b5; font-size:10px; letter-spacing:.2em; text-transform:uppercase; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .brand-mark { width:7px; height:7px; background:#f2c578; transform:rotate(45deg); box-shadow:0 0 12px #f2c578; }
+    .frame { position:relative; border:1px solid rgba(246,219,169,.36); box-shadow:0 0 0 5px rgba(9,13,19,.7), 0 20px 70px #080c13aa; background:#131b23; line-height:0; }
+    canvas { display:block; width:100%; height:auto; aspect-ratio:16/9; image-rendering:pixelated; image-rendering:crisp-edges; touch-action:none; }
+    .frame:after { content:''; pointer-events:none; position:absolute; inset:6px; border:1px solid rgba(255,240,205,.08); }
+    .bottomline { min-height:22px; display:flex; justify-content:space-between; align-items:center; padding:0 3px; color:#92958f; font-size:10px; letter-spacing:.08em; }
+    .bottomline strong { color:#e7c786; font-weight:500; }
+    .mobile-controls { display:none; position:fixed; inset:auto 0 max(12px, env(safe-area-inset-bottom)) 0; justify-content:space-between; align-items:end; padding:0 18px; pointer-events:none; z-index:2; }
+    .pad { display:grid; grid-template-columns:repeat(3,44px); grid-template-rows:repeat(2,42px); gap:4px; pointer-events:auto; }
+    .pad button, .action-button { color:#f4e9cf; background:rgba(19,26,34,.86); border:1px solid rgba(243,200,120,.5); border-radius:7px; font:16px 'DM Mono'; touch-action:none; }
+    .pad button { box-shadow:0 3px #090e14; }
+    .pad .up { grid-column:2; } .pad .left { grid-column:1; grid-row:2; } .pad .down { grid-column:2; grid-row:2; } .pad .right { grid-column:3; grid-row:2; }
+    .action-button { min-width:90px; min-height:48px; font-size:12px; letter-spacing:.1em; pointer-events:auto; box-shadow:0 3px #090e14; }
+    button:active { transform:translateY(2px); background:#584630; }
+    @media (max-width:700px) { .shell { width:100vw; padding:8px; gap:6px; } .topline,.bottomline { font-size:8px; } .mobile-controls { display:flex; } }
+    @media (max-height:520px) { .shell { padding:5px 12px; gap:4px; } .topline,.bottomline { min-height:14px; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topline"><span class="brand"><i class="brand-mark"></i> A small pixel adventure</span><span>Chapter I&nbsp; · &nbsp;The Hollow Crown</span></header>
+    <div class="frame"><canvas id="game" width="960" height="540" aria-label="Ashen Oath pixel RPG"></canvas></div>
+    <footer class="bottomline"><span id="status"><strong>WASD</strong> move &nbsp;·&nbsp; <strong>E</strong> interact &nbsp;·&nbsp; <strong>SPACE</strong> time your strike</span><span>✦ &nbsp; Made for the brave</span></footer>
+  </main>
+  <div class="mobile-controls" aria-label="Touch controls">
+    <div class="pad"><button class="up" data-key="ArrowUp">▲</button><button class="left" data-key="ArrowLeft">◀</button><button class="down" data-key="ArrowDown">▼</button><button class="right" data-key="ArrowRight">▶</button></div>
+    <button class="action-button" id="touchAction">ACTION</button>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
